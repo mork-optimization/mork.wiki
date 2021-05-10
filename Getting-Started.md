@@ -42,5 +42,6 @@ Extract the zip and import in your favorite IDE.
 
 
 (OPTIONAL) Implement a solution validator: If implemented, a solution validator will be used to verify that all solutions are valid after the algorithm finishes executing.
+
 (OPTIONAL) Implement a solution exporter: If enabled in the configuration file, the custom solution exporter will be used to write best solutions to disk.
 
