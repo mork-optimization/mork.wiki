@@ -21,13 +21,13 @@ Extract the zip and import in your favorite IDE.
 
     <!-- Project name and current version, replace -->
     <artifactId>projectname</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0-SNAPSHOT</version> 
 
     <!-- Automatic configuration, individual properties can be overridden -->
     <parent>
         <groupId>es.urjc.etsii.grafo</groupId>
         <artifactId>mork-parent</artifactId>
-        <version>0.1</version>
+        <version>0.1</version> <!-- Use latest available release if possible! -->
     </parent>
 </project>
 ```
@@ -35,13 +35,19 @@ Extract the zip and import in your favorite IDE.
 3. Create your Instance and Solution classes, implement mandatory methods.
 > Tip: IDE code generation features can be used to create toString(), equals() and hashcode() methods when required.
 
-4. Create an Instance importer or use one of the existing ones. 
+4. Create an Instance importer or use one of the existing ones. Example:
+```java
 
+```
 
 5. Create and run your first experiment!
 
+Check algorithms documentation on the following wiki page: TODO.
 
-(OPTIONAL) Implement a solution validator: If implemented, a solution validator will be used to verify that all solutions are valid after the algorithm finishes executing.
 
-(OPTIONAL) Implement a solution exporter: If enabled in the configuration file, the custom solution exporter will be used to write best solutions to disk.
+(OPTIONAL) Implement a solution validator: A solution validator will be used to verify that all solutions are valid after the algorithm finishes executing. Can be really useful to catch invalid solutions due to bugs / implementation mistakes.
+
+(OPTIONAL) Implement a solution exporter: If enabled in the configuration file, the custom solution exporter will be used to write best solutions to disk using a custom format. Check exporting solution data wiki page: TODO.
+
+
 
