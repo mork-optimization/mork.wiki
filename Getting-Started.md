@@ -3,14 +3,17 @@
 ## Requirements
 
 Java JDK 11 or more recent, maven.
+
 ## Recommended: Using the quick start project generator
 
 Visit the following website, fill the gaps and click Download project.
+https://rmartinsanta.github.io/mork/
+
 Extract the zip and import in your favorite IDE.
 
 ## Manual
 
-1. Create a new empty maven project
+1. Create a new empty Maven project
 2. Configure pom.xml, use the following as a template:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
