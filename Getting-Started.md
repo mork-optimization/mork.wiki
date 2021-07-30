@@ -52,5 +52,6 @@ Check algorithms documentation on the following wiki page: TODO.
 
 (OPTIONAL) Implement a solution exporter: If enabled in the configuration file, the custom solution exporter will be used to write best solutions to disk using a custom format. Check exporting solution data wiki page: TODO.
 
+(OPTIONAL) Implement a ReferenceResultsProvider: If there are known previous values for instances, you may provide them, no matter if they are optimal values or not. Values, if provided, are used when calculating several metrics (%dev to best result, number of best results, etc.) The frontend may use it too for several graphs as a reference point to compare different approaches.
 
 
