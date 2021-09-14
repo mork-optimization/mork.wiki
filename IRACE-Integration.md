@@ -20,4 +20,8 @@ In order to use irace, you need to either use GraalVM (and set `irace.shell` to 
 
 
 # How to use it
-Inside 
+
+## Adjusting Irace configuration
+Irace is configured using scenarios, see file scenarios.txt in 
+
+## Configuring parameters 
