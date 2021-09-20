@@ -52,4 +52,4 @@ The scenario allows specifying a text file that contains an initial set of confi
 The format of the configurations file is one configuration per line, and one parameter value per column.
 
 ## Need help?
-Please, find more information in the guidelines provided in the published article (["The irace package: Iterated racing for automatic algorithm configuration"](https://doi.org/10.1016/j.orp.2016.09.002)) or in the *irace* package documentation (["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf))
+Please, find more information in the guidelines provided in the published article: ["The irace package: Iterated racing for automatic algorithm configuration"](https://doi.org/10.1016/j.orp.2016.09.002), or in the *irace* package documentation: ["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf). 
