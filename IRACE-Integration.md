@@ -20,8 +20,36 @@ In order to use irace, you need to either use GraalVM (and set `irace.shell` to 
 
 
 # How to use it
+Please carefully follow the following steps to be able to use IRACE in Mork:
+1. Define your irace experiment.
+2. Define the arget algorithm parameter description. 
+3. Define scenario options. 
 
-## Adjusting Irace configuration
-Irace is configured using scenarios, see file scenarios.txt in 
+## Define your irace experiment
 
-## Configuring parameters 
+ 1. Create a new java class and extend `IraceAlgorithmGenerator`. 
+ 2. Override the method`buildAlgorithm`. This method must return an `Algorithm` object, unlike the other experiments where a list of experiments must be returned (`List<Algorithm>`).
+ 3.  The `buildAlgorithm` method receives a `IraceConfiguration` object as an input parameter. This parameter is used to determine the configuration of the algorithm to be tuned. To access the value of each of the parameters that configure the algorithm you must access through the method `getValue`. This method, recieve a string as a parameter that references the name of a parameter that will be defined next in the `parameters.txt` file. Additionally, getValue method could receive another input parameter that will be used as a default value in case of a null value is given.  
+
+**Tip**: use `orElseThrow()` on the value returned by `getValue` to make sure you have defined the parameter names correctly. 
+
+## Configuring Parameters
+ The parameters of the target algorithm are defined by a parameter file `parameters.txt` located in `src/main/resources/irace/parameters.txt`. 
+
+Each target parameter has an associated type that defines its domain and the way irace handles them internally.  The four basic types supported by irace are: *Real*, *Integer*, *Categorical* and *Ordinal*. The parameter file format follows a table scheme, where each row is defined as: 
+
+    <name> <label> <type> <range> [| <condition>]
+
+ - The `name` of the parameter as an unquoted alphanumeric string. 
+ - A `label` for this parameter. This label will be referenced in the `getValue` method of `IraceConfiguration` object. 
+ - The `type` of the parameter, either integer, real, ordinal or categorical, given as a single letter: ‘i’, ‘r’, ‘o’ or ‘c’.
+ - The `range` or set of values of the parameter delimited by parentheses. e.g., (0,1) or (a,b,c,d).
+ - An optional `condition` that determines whether the parameter is enabled or disabled, thus making the parameter conditional. If the condition evaluates to false, then no value is assigned to this parameter, and neither the parameter value nor the corresponding label are passed to algorithm. The condition must be a valid R logical expression. 
+
+## Configuring Scenario 
+The scenario allows specifying a text file that contains an initial set of configurations to start the execution of irace. Particularly, this configuration is defined in `scenario.txt` file located in `src/main/resources/irace/scenario.txt` . 
+
+The format of the configurations file is one configuration per line, and one parameter value per column.
+
+## Need help?
+Please, find more information in the guidelines provided in the published article ([`"The irace package: Iterated racing for automatic algorithm configuration"`](https://doi.org/10.1016/j.orp.2016.09.002)) or in the *irace* package documentation (["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf))
