@@ -33,6 +33,8 @@ Please carefully follow the following steps to be able to use IRACE in Mork:
 
 **Tip**: use `orElseThrow()` on the value returned by `getValue` to make sure you have defined the parameter names correctly. 
 
+**Warning**:  When the irace option is activated ( `irace.enabled = true` ), no other experiments will be run. Just one class can extends `IraceAlgorithmGenerator`.
+
 ## Configuring Parameters
  The parameters of the target algorithm are defined by a parameter file `parameters.txt` located in `src/main/resources/irace/parameters.txt`. 
 
