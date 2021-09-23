@@ -49,22 +49,23 @@ Note that this method returns an Optional<String> if a default value is not prov
 ## Defining algorithm parameters to test
  The parameters of the target algorithm are defined by a parameter file `parameters.txt` located in `src/main/resources/irace/parameters.txt`. 
 
-Each target parameter has an associated type that defines its domain and the way irace handles them internally.  The four basic types supported by irace are: *Real*, *Integer*, *Categorical* and *Ordinal*. The parameter file format follows a table scheme, where each row is defined as: 
+Each target parameter has an associated type that defines its domain and the way Irace handles them internally.  The four basic types supported by irace are: *Real*, *Integer*, *Categorical* and *Ordinal*. The parameter file format follows a table like scheme, where each row is defined as: 
 
     <name> <label> <type> <range> [| <condition>]
 
  - The `name` of the parameter as an unquoted alphanumeric string. 
- - A `label` for this parameter. This label will be referenced in the `getValue` method of `IraceConfiguration` object. 
- - The `type` of the parameter, either integer, real, ordinal or categorical, given as a single letter: ‘i’, ‘r’, ‘o’ or ‘c’.
+ - A `label` for this parameter. This label will be later used in the `getValue` method of the `IraceConfiguration` object. Unless you have a reason not to, it is a good idea to match the name plus the equals sign. (i.e:  if the parameter name is `alpha`, use `alpha=` as the label value. 
+ - The `type` of the parameter, either integer, real, ordinal or categorical, given as **a single letter**: ‘i’, ‘r’, ‘o’ or ‘c’.
  - The `range` or set of values of the parameter delimited by parentheses. e.g., (0,1) or (a,b,c,d).
- - An optional `condition` that determines whether the parameter is enabled or disabled, thus making the parameter conditional. If the condition evaluates to false, then no value is assigned to this parameter, and neither the parameter value nor the corresponding label are passed to algorithm. The condition must be a valid R logical expression. 
+ - An optional `condition` that determines whether the parameter is enabled or disabled, thus making the parameter conditional. If the condition evaluates to false, then no value is assigned to this parameter, and neither the parameter value nor the corresponding label are passed to algorithm. **The condition must be a valid R logical expression**. 
 
 ## Adjusting scenario options
-The scenario allows specifying a text file that contains an initial set of configurations to start the execution of irace. Particularly, this configuration is defined in `scenario.txt` file located in `src/main/resources/irace/scenario.txt` . 
+The scenario allows specifying a text file that contains an initial set of configurations to start the execution of Irace. Particularly, this configuration is defined in `scenario.txt` file located in `src/main/resources/irace/scenario.txt` . 
 
-The format of the configurations file is one configuration per line, and one parameter value per column.
 
-## Need help?
-Please, find more information in the guidelines provided in the published article: ["The irace package: Iterated racing for automatic algorithm configuration"](https://doi.org/10.1016/j.orp.2016.09.002), or in the *irace* package documentation: ["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf). 
+## More info
+Check full parameter.txt and scenario.txt documentation in [the official Irace manual](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf).
+
+More information in the guidelines provided in the published article: ["The irace package: Iterated racing for automatic algorithm configuration"](https://doi.org/10.1016/j.orp.2016.09.002), or in the *irace* package documentation: ["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf). 
 
 **Reminder!**:  When the irace option is activated ( `irace.enabled = true` ), no other user defined experiments will execute.
