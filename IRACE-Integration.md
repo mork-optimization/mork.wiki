@@ -1,6 +1,11 @@
 # What is Irace?
+In short, Irace is a software package that implements a number of automatic configuration procedures, that allows us to easily tune our algorithms when manually testing each possible configuration is not viable.
 
 Irace is integrated in Mork, so tuning your algorithms is extremely easy.
+
+See the official documentation for more information about Irace.
+https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf
+
 
 # Requirements
 
