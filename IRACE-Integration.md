@@ -20,8 +20,9 @@ irace:
   shell: true
 ```
 
-When `irace.enabled` is true, a special tuning experiment is executed (and user defined experiments ignored!).
-In order to use irace, you need to either use GraalVM (and set `irace.shell` to `false`) or install R/Rscript locally (and set `irace.shell` to `true`)
+When `irace.enabled` is true, user defined experiments are ignored, and a special tuning experiment is executed using the user provided scenario. 
+
+In order to use Irace, you need to either use GraalVM (and set `irace.shell` to `false`) or install R/Rscript locally (and set `irace.shell` to `true`).
 
 
 # How to use it
