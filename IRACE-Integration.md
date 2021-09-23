@@ -26,22 +26,27 @@ In order to use Irace, you need to either use GraalVM (and set `irace.shell` to 
 
 
 # How to use it
-Please carefully follow the following steps to be able to use IRACE in Mork:
-1. Define your irace experiment.
-2. Define the arget algorithm parameter description. 
-3. Define scenario options. 
+There are three main things that have to be done in order to use Irace. 
+1. Configuring dynamic algorithm generation.
+2. Defining algorithm parameters to test. 
+3. Adjusting scenario options. 
 
-## Define your irace experiment
+Please read the complete set of steps before proceeding.
 
- 1. Create a new java class and extend `IraceAlgorithmGenerator`. 
- 2. Override the method`buildAlgorithm`. This method must return an `Algorithm` object, unlike the other experiments where a list of experiments must be returned (`List<Algorithm>`).
- 3.  The `buildAlgorithm` method receives a `IraceConfiguration` object as an input parameter. This parameter is used to determine the configuration of the algorithm to be tuned. To access the value of each of the parameters that configure the algorithm you must access through the method `getValue`. This method, recieve a string as a parameter that references the name of a parameter that will be defined next in the `parameters.txt` file. Additionally, getValue method could receive another input parameter that will be used as a default value in case of a null value is given.  
+## Configuring dynamic algorithm generation
 
-**Tip**: use `orElseThrow()` on the value returned by `getValue` to make sure you have defined the parameter names correctly. 
+In a normal experiment, algorithm configurations are defined inside an experiment. When using Irace, algorithms must be build dynamically to match the different configurations Irace wants to test.
 
-**Warning**:  When the irace option is activated ( `irace.enabled = true` ), no other experiments will be run. Just one class can extends `IraceAlgorithmGenerator`.
+ 1. Create a new Java class that extends `IraceAlgorithmGenerator`. 
+ 2. Override the method`buildAlgorithm`. Note that this method returns a single `Algorithm` object, unlike the other experiments where a list of experiments is returned. 
+ 3.  The `buildAlgorithm` method receives an `IraceConfiguration` object as an input parameter. This parameter is used to determine the configuration of the algorithm to be tuned. To access the value of each of the parameters that configure the algorithm the method `getValue` is used. 
+Note that this method returns an Optional<String> if a default value is not provided, given the fact that Irace may supply a given parameter only in certain configurations (Conditional parameters can be defined inside the parameters.txt file, for example only provide an alpha value if a GRASP like constructive is used). 
 
-## Configuring Parameters
+**Tip**: If you are certain a given parameter is always present, use `configuration.get("parameterName").orElseThrow()`. If for whatever reason the parameter is NOT present, an Exception will be thrown.
+
+
+
+## Defining algorithm parameters to test
  The parameters of the target algorithm are defined by a parameter file `parameters.txt` located in `src/main/resources/irace/parameters.txt`. 
 
 Each target parameter has an associated type that defines its domain and the way irace handles them internally.  The four basic types supported by irace are: *Real*, *Integer*, *Categorical* and *Ordinal*. The parameter file format follows a table scheme, where each row is defined as: 
@@ -54,10 +59,12 @@ Each target parameter has an associated type that defines its domain and the way
  - The `range` or set of values of the parameter delimited by parentheses. e.g., (0,1) or (a,b,c,d).
  - An optional `condition` that determines whether the parameter is enabled or disabled, thus making the parameter conditional. If the condition evaluates to false, then no value is assigned to this parameter, and neither the parameter value nor the corresponding label are passed to algorithm. The condition must be a valid R logical expression. 
 
-## Configuring Scenario 
+## Adjusting scenario options
 The scenario allows specifying a text file that contains an initial set of configurations to start the execution of irace. Particularly, this configuration is defined in `scenario.txt` file located in `src/main/resources/irace/scenario.txt` . 
 
 The format of the configurations file is one configuration per line, and one parameter value per column.
 
 ## Need help?
 Please, find more information in the guidelines provided in the published article: ["The irace package: Iterated racing for automatic algorithm configuration"](https://doi.org/10.1016/j.orp.2016.09.002), or in the *irace* package documentation: ["The irace Package: User Guide"](https://cran.r-project.org/web/packages/irace/vignettes/irace-package.pdf). 
+
+**Reminder!**:  When the irace option is activated ( `irace.enabled = true` ), no other user defined experiments will execute.
