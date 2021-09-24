@@ -5,7 +5,8 @@ Configure the following section inside your application.yml config file:
 ```YML
 # Event system integrations/configuration
 event:
-  # Enable message notifications to any given user on experiment end. See
+  # Enable message notifications to any given user on experiment end. 
+  # See https://github.com/rmartinsanta/mork/wiki/Telegram-integration for more details
   telegram:
     # If false bot is completely disabled
     enabled: false
