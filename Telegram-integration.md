@@ -16,5 +16,5 @@ event:
     chatId: ''
 ```
 
-A telegram bot CANNOT send a message to an user without a valid chatID and without having recived at least ONE message from the given user. To fulfill both requirements at once, send a message to the bot you registered using botfather while the app is running and it will give you back the chatId.
+A Telegram bot CANNOT send a message to an user without a valid chatID and without having recived at least ONE message from the given user. To fulfill both requirements at once, send a message to the bot you registered using botfather while the app is running and it will give you back the chatId.
 
