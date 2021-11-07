@@ -24,6 +24,19 @@ When `irace.enabled` is true, user defined experiments are ignored, and a specia
 
 In order to use Irace, you need to either use GraalVM (and set `irace.shell` to `false`) or install R/Rscript locally (and set `irace.shell` to `true`).
 
+## Option A: Using GraalVM 
+- Install and configure the GraalVM, the recommended way is to use [sdkman](https://sdkman.io/).
+- Follow the instructions in https://www.graalvm.org/reference-manual/r/
+```bash
+# Example installation instructions
+sdk install java 21.3.0.r17-grl # Use sdk list java to see latest available GraalVM version
+gu install R
+```
+
+## Option B: Using native R
+- Install and configure R for your environment: https://cran.r-project.org/bin/
+- Test that R and Rscript are available as commands in your favorite console. 
+
 
 # How to use it
 There are three main things that have to be done in order to use Irace. 
