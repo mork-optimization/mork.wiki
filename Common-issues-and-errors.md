@@ -25,3 +25,7 @@ advanced:
     # Block Math.random(), use RandomManager.getRandom().nextDouble()
     block-math-random: false
 ```
+
+# The algorithm X does not have public constructors
+Algorithms that do not have public constructors use [the builder pattern](https://stackoverflow.com/questions/328496/when-would-you-use-the-builder-pattern). Use the static method `builder`.
+
